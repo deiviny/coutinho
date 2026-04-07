@@ -34,6 +34,14 @@ class Permissoes extends Conect
             'manutencao.criar_editar' => 'Criar / Editar ordens de manutenção',
             'manutencao.encerrar'     => 'Encerrar ordens de manutenção',
         ],
+        'Compras' => [
+            'compras.criar_editar' => 'Criar / Editar ordens de compra e fornecedores',
+            'compras.receber'      => 'Registrar recebimento de mercadorias',
+        ],
+        'Financeiro' => [
+            'financeiro.lancar' => 'Criar / Editar lançamentos financeiros',
+            'financeiro.baixar' => 'Baixar (pagar / receber) lançamentos',
+        ],
         'Relatórios' => [
             'relatorios.ver' => 'Acessar relatórios',
         ],

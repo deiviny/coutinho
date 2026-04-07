@@ -16,6 +16,8 @@ $(function() {
     $('#btnLimpar').on('click', function() { $('#filtroCliente').val(''); $('#filtroStatus').val(''); carregarOrcamentos(); });
     $('#btnNovoOrcamento').on('click', abrirModalNovo);
     $('#btnSalvarOrc').on('click', salvarOrcamento);
+
+    if (!pode('orcamentos.criar_editar')) $('#btnNovoOrcamento').hide();
     $('#btnAddItemOrc').on('click', function() { addLinhaItem(); });
     $('#btnPdfOrc').on('click', function() { gerarPdf($(this).data('id')); });
 
@@ -46,13 +48,16 @@ function carregarOrcamentos() {
         $.each(res.lista, function(i, o) {
             var badge = '<span class="badge badge-' + (corStatus[o.status] || 'secondary') + '">' + (labelStatus[o.status] || o.status) + '</span>';
 
-            var acoes =
-                '<button class="btn btn-xs btn-outline-primary mr-1" onclick="editarOrcamento(' + o.id + ')" title="Editar"><i class="fas fa-edit"></i></button>';
-
-            if (o.status === 'aprovado') {
+            var acoes = '';
+            if (pode('orcamentos.criar_editar')) {
+                acoes += '<button class="btn btn-xs btn-outline-primary mr-1" onclick="editarOrcamento(' + o.id + ')" title="Editar"><i class="fas fa-edit"></i></button>';
+            }
+            if (o.status === 'aprovado' && pode('orcamentos.converter')) {
                 acoes += '<button class="btn btn-xs btn-success mr-1" onclick="converterPedido(' + o.id + ')" title="Converter em Pedido"><i class="fas fa-clipboard-check"></i></button>';
             }
-            acoes += '<button class="btn btn-xs btn-outline-danger" onclick="excluirOrcamento(' + o.id + ')" title="Excluir"><i class="fas fa-trash"></i></button>';
+            if (pode('orcamentos.excluir')) {
+                acoes += '<button class="btn btn-xs btn-outline-danger" onclick="excluirOrcamento(' + o.id + ')" title="Excluir"><i class="fas fa-trash"></i></button>';
+            }
 
             tabela.row.add([
                 o.id,

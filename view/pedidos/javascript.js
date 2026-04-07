@@ -130,8 +130,8 @@ function abrirPedido(id) {
         $('#corpoPedido').html(progressHtml + html);
 
         var podeAvancar = p.status !== 'finalizado' && p.status !== 'cancelado';
-        $('#btnAvancarPedido').toggle(podeAvancar);
-        $('#btnCancelarPedido').toggle(p.status !== 'cancelado' && p.status !== 'finalizado');
+        $('#btnAvancarPedido').toggle(podeAvancar && pode('pedidos.avancar'));
+        $('#btnCancelarPedido').toggle(p.status !== 'cancelado' && p.status !== 'finalizado' && pode('pedidos.cancelar'));
 
         $('#modalPedido').modal('show');
     }).fail(function() { alertTop('danger', 'Erro ao carregar pedido'); });

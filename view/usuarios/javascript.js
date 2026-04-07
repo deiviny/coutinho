@@ -17,6 +17,8 @@ $(function() {
     $('#btnLimpar').on('click', function() { $('#filtroNome').val(''); $('#filtroPerfil').val(''); carregarUsuarios(); });
     $('#btnNovoUsuario').on('click', abrirModalNovo);
     $('#btnSalvar').on('click', salvarUsuario);
+
+    if (!pode('usuarios.crud')) $('#btnNovoUsuario').hide();
 });
 
 function carregarUsuarios() {
@@ -35,9 +37,12 @@ function carregarUsuarios() {
                 ? '<span class="badge badge-success">Ativo</span>'
                 : '<span class="badge badge-secondary">Inativo</span>';
 
-            var acoes =
-                '<button class="btn btn-xs btn-outline-primary mr-1" onclick="editarUsuario(' + u.id + ')"><i class="fas fa-edit"></i></button>' +
-                '<button class="btn btn-xs btn-outline-danger" onclick="excluirUsuario(' + u.id + ',\'' + escapeHtml(u.nome) + '\')"><i class="fas fa-trash"></i></button>';
+            var acoes = '';
+            if (pode('usuarios.crud')) {
+                acoes =
+                    '<button class="btn btn-xs btn-outline-primary mr-1" onclick="editarUsuario(' + u.id + ')"><i class="fas fa-edit"></i></button>' +
+                    '<button class="btn btn-xs btn-outline-danger" onclick="excluirUsuario(' + u.id + ',\'' + escapeHtml(u.nome) + '\')"><i class="fas fa-trash"></i></button>';
+            }
 
             tabela.row.add([
                 u.id,

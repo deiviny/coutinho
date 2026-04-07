@@ -16,6 +16,8 @@ $(function() {
     $('#btnLimpar').on('click', function() { $('#filtroCliente').val(''); $('#filtroStatus').val(''); carregarOrdens(); });
     $('#btnNovaOrdem').on('click', abrirModalNovo);
     $('#btnSalvarOrdem').on('click', salvarOrdem);
+
+    if (!pode('manutencao.criar_editar')) $('#btnNovaOrdem').hide();
     $('#btnEncerrarOrdem').on('click', encerrarOrdem);
     $('#btnPdfOrdem').on('click', function() { gerarPdf($(this).data('id')); });
     $('#btnAddItemOM').on('click', function() { addLinhaItem(); });
@@ -65,9 +67,8 @@ function carregarOrdens() {
             var badge = '<span class="badge badge-' + (corStatus[o.status] || 'secondary') + '">'
                       + (labelStatus[o.status] || o.status) + '</span>';
 
-            var acoes =
-                '<button class="btn btn-xs btn-outline-primary mr-1" onclick="editarOrdem(' + o.id + ')" title="Ver/Editar"><i class="fas fa-edit"></i></button>';
-            if (o.status !== 'encerrada') {
+            var acoes = '<button class="btn btn-xs btn-outline-primary mr-1" onclick="editarOrdem(' + o.id + ')" title="Ver/Editar"><i class="fas fa-edit"></i></button>';
+            if (o.status !== 'encerrada' && pode('manutencao.criar_editar')) {
                 acoes += '<button class="btn btn-xs btn-outline-danger" onclick="excluirOrdem(' + o.id + ')" title="Excluir"><i class="fas fa-trash"></i></button>';
             }
 
@@ -121,7 +122,7 @@ function editarOrdem(id) {
         $.each(o.itens, function(i, it) { addLinhaItem(it); });
         recalcularCusto();
 
-        if (o.status !== 'encerrada') {
+        if (o.status !== 'encerrada' && pode('manutencao.encerrar')) {
             $('#btnEncerrarOrdem').removeClass('d-none');
         } else {
             $('#btnEncerrarOrdem').addClass('d-none');

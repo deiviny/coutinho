@@ -148,6 +148,20 @@
                 </a>
             </li>
             <li class="nav-item">
+                <a class="nav-link <?= ($tela ?? '') === 'compras' ? 'active' : '' ?>"
+                   href="index.php?tela=compras">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Compras</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?= ($tela ?? '') === 'financeiro' ? 'active' : '' ?>"
+                   href="index.php?tela=financeiro">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Financeiro</span>
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link <?= ($tela ?? '') === 'relatorios' ? 'active' : '' ?>"
                    href="index.php?tela=relatorios">
                     <i class="fas fa-chart-bar"></i>

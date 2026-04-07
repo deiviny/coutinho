@@ -63,6 +63,8 @@ function bindEventos() {
     $('#btnNovoProduto').on('click', abrirModalNovoProduto);
     $('#btnSalvarProduto').on('click', salvarProduto);
     $('#btnMovimentacao').on('click', abrirModalMovimentacao);
+
+    if (!pode('estoque.movimentar')) $('#btnMovimentacao').hide();
     $('#btnSalvarMov').on('click', salvarMovimentacao);
     $('#btnAddItemMov').on('click', function() { addItemMovimentacao(); });
 

@@ -127,5 +127,104 @@ require_once __DIR__ . '/../layout/header.php';
     </div>
 </div>
 
+<!-- Modal Histórico -->
+<div class="modal fade" id="modalHistorico" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloHistorico">Histórico do Cliente</h5>
+                <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-3" id="tabsHistorico">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-htab="pedidos">
+                            <i class="fas fa-clipboard-list mr-1"></i> Pedidos
+                            <span class="badge badge-secondary ml-1" id="badgePedidos">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-htab="orcamentos">
+                            <i class="fas fa-file-alt mr-1"></i> Orçamentos
+                            <span class="badge badge-secondary ml-1" id="badgeOrcamentos">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-htab="anexos">
+                            <i class="fas fa-paperclip mr-1"></i> Anexos
+                            <span class="badge badge-secondary ml-1" id="badgeAnexos">0</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Pedidos -->
+                <div id="htabPedidos">
+                    <table class="table table-sm table-hover" id="tabelaHistPedidos" style="width:100%">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Nº</th>
+                                <th>Status</th>
+                                <th>Responsável</th>
+                                <th>Valor</th>
+                                <th>Previsão</th>
+                                <th>Instalação</th>
+                                <th>Criado em</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoHistPedidos"></tbody>
+                    </table>
+                </div>
+
+                <!-- Orçamentos -->
+                <div id="htabOrcamentos" style="display:none;">
+                    <table class="table table-sm table-hover" id="tabelaHistOrcamentos" style="width:100%">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Descrição</th>
+                                <th>Status</th>
+                                <th>Valor</th>
+                                <th>Criado por</th>
+                                <th>Criado em</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoHistOrcamentos"></tbody>
+                    </table>
+                </div>
+
+                <!-- Anexos -->
+                <div id="htabAnexos" style="display:none;">
+                    <div class="mb-3">
+                        <label class="btn btn-outline-primary btn-sm mb-0">
+                            <i class="fas fa-upload mr-1"></i> Enviar arquivo
+                            <input type="file" id="inputAnexo" style="display:none;"
+                                   accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx,.xls,.xlsx,.txt">
+                        </label>
+                        <small class="text-muted ml-2">Máx. 10 MB — JPG, PNG, PDF, Word, Excel, TXT</small>
+                        <span id="uploadStatus" class="ml-2"></span>
+                    </div>
+                    <table class="table table-sm table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Arquivo</th>
+                                <th>Tipo</th>
+                                <th>Tamanho</th>
+                                <th>Enviado por</th>
+                                <th>Data</th>
+                                <th class="text-center" style="width:80px;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoAnexos"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <?php require_once __DIR__ . '/../layout/footer.php'; ?>
 <script src="view/clientes/javascript.js"></script>

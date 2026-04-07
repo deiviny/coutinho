@@ -41,6 +41,35 @@ try {
             $output['mensagem'] = 'Cliente excluído com sucesso';
             break;
 
+        case 'historico':
+            $output = $obj->historico((int) $_REQ['id']);
+            break;
+
+        case 'listar_anexos':
+            $output['lista'] = $obj->listarAnexos((int) $_REQ['id']);
+            break;
+
+        case 'upload_anexo':
+            if (empty($_FILES['arquivo'])) {
+                throw new \Exception('Nenhum arquivo enviado');
+            }
+            $output['id']       = $obj->uploadAnexo((int) $_REQ['id_cliente'], $_FILES['arquivo']);
+            $output['mensagem'] = 'Arquivo enviado com sucesso';
+            break;
+
+        case 'deletar_anexo':
+            $obj->deletarAnexo((int) $_REQ['id']);
+            $output['mensagem'] = 'Anexo removido';
+            break;
+
+        case 'download_anexo':
+            $info = $obj->downloadAnexo((int) $_REQ['id']);
+            header('Content-Type: ' . $info['mime']);
+            header('Content-Disposition: inline; filename="' . addslashes($info['nome']) . '"');
+            header('Content-Length: ' . filesize($info['caminho']));
+            readfile($info['caminho']);
+            exit;
+
         default:
             http_response_code(400);
             echo json_encode(['error' => "Ação não reconhecida: $acao"]);

@@ -48,10 +48,12 @@ function carregarFerramentas() {
             var badgeEstado = '<span class="badge badge-' + (corEstado[f.estado] || 'secondary') + '">' + f.estado + '</span>';
 
             var botaoAcao = '';
-            if (f.status === 'disponivel') {
-                botaoAcao = '<button class="btn btn-xs btn-warning mr-1" onclick="abrirRetirada(' + f.id + ',\'' + escapeHtml(f.nome) + '\')" title="Registrar retirada"><i class="fas fa-hand-holding"></i></button>';
-            } else if (f.status === 'em_uso') {
-                botaoAcao = '<button class="btn btn-xs btn-success mr-1" onclick="abrirDevolucao(' + f.id + ',\'' + escapeHtml(f.nome) + '\')" title="Registrar devolução"><i class="fas fa-undo"></i></button>';
+            if (pode('ferramentas.mov')) {
+                if (f.status === 'disponivel') {
+                    botaoAcao = '<button class="btn btn-xs btn-warning mr-1" onclick="abrirRetirada(' + f.id + ',\'' + escapeHtml(f.nome) + '\')" title="Registrar retirada"><i class="fas fa-hand-holding"></i></button>';
+                } else if (f.status === 'em_uso') {
+                    botaoAcao = '<button class="btn btn-xs btn-success mr-1" onclick="abrirDevolucao(' + f.id + ',\'' + escapeHtml(f.nome) + '\')" title="Registrar devolução"><i class="fas fa-undo"></i></button>';
+                }
             }
 
             var acoes = botaoAcao +
